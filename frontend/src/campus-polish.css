@@ -188,6 +188,112 @@
   box-shadow: 0 8px 18px rgba(220, 132, 44, 0.28);
 }
 
+/* A quiet, editorial motion system for the whole canteen experience. */
+body {
+  position: relative;
+  isolation: isolate;
+  background: #f5f6f8;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background:
+    radial-gradient(ellipse at 82% 16%, rgba(240, 170, 94, .105), transparent 32%),
+    radial-gradient(ellipse at 34% 82%, rgba(89, 126, 172, .075), transparent 36%),
+    linear-gradient(125deg, #f8f8f7, #f2f4f7 48%, #f8f5f0);
+  background-size: 150% 150%;
+  animation: ambient-drift 24s ease-in-out infinite alternate;
+}
+
+.app-shell { background: transparent; }
+.content > * { animation: content-arrive 650ms cubic-bezier(.2,.7,.2,1) both; }
+.page-head h1, .section-head h2 { animation: title-arrive 700ms cubic-bezier(.2,.75,.2,1) both; }
+.food-grid > * { animation: card-arrive 550ms cubic-bezier(.2,.7,.2,1) both; }
+.food-grid > *:nth-child(2) { animation-delay: 65ms; }
+.food-grid > *:nth-child(3) { animation-delay: 130ms; }
+.food-grid > *:nth-child(4) { animation-delay: 195ms; }
+
+.hero {
+  background: linear-gradient(115deg, #0c192e, #142e4a 52%, #27445a 100%);
+  background-size: 180% 180%;
+  animation: hero-gradient 16s ease infinite, content-arrive 700ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  opacity: .3;
+  background-image: radial-gradient(rgba(255,255,255,.28) .65px, transparent .65px);
+  background-size: 19px 19px;
+  mask-image: linear-gradient(110deg, transparent, #000 65%);
+}
+
+.hero::after {
+  top: -210px;
+  right: 4%;
+  width: 430px;
+  height: 430px;
+  border-color: rgba(255,255,255,.19);
+  box-shadow: 0 0 0 42px rgba(255,255,255,.035), 0 0 0 92px rgba(255,255,255,.025), 0 0 75px rgba(239,166,90,.13);
+  animation: orbit-breathe 9s ease-in-out infinite alternate;
+}
+
+.hero h1 { animation: title-arrive 850ms 100ms cubic-bezier(.2,.75,.2,1) both; }
+.hero h1 em {
+  background: linear-gradient(100deg, #ffd18d 8%, #f2a651 42%, #ffe1b1 72%, #e99740);
+  background-size: 220% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: text-sheen 7s ease-in-out infinite;
+}
+
+.hero > div:first-child > p { animation: content-arrive 750ms 180ms both; }
+.hero-actions { animation: content-arrive 750ms 260ms both; }
+.hero-card {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 20px 52px rgba(0,0,0,.23);
+  animation: card-arrive 800ms 180ms cubic-bezier(.2,.7,.2,1) both, card-float 6s 1s ease-in-out infinite;
+}
+
+.pill { animation: status-glow 4s ease-in-out infinite; }
+.panel, .order-card, .staff-card, .stat-card, .auth-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.panel:hover, .order-card:hover, .staff-card:hover, .stat-card:hover {
+  border-color: #e5d5c1;
+  box-shadow: 0 12px 30px rgba(25,39,61,.075);
+}
+.nav-link.active { transition: background 220ms ease, box-shadow 220ms ease; }
+.food-card, .btn, .icon-btn, .add-btn { will-change: transform; }
+
+@keyframes ambient-drift { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+@keyframes hero-gradient { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes orbit-breathe { from { transform: translate3d(0, -5px, 0) scale(.98); } to { transform: translate3d(-12px, 12px, 0) scale(1.04); } }
+@keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes title-arrive { from { opacity: 0; transform: translateY(13px); letter-spacing: -.01em; } to { opacity: 1; transform: translateY(0); } }
+@keyframes card-arrive { from { opacity: 0; transform: translateY(15px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes card-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes text-sheen { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+@keyframes status-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(239,150,56,0); } 50% { box-shadow: 0 0 0 5px rgba(239,150,56,.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 :focus-visible {
   outline: 3px solid rgba(233, 154, 67, 0.62);
   outline-offset: 3px;
